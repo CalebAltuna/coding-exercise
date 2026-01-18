@@ -38,6 +38,8 @@ public class TodosController : ControllerBase
         return Content(sb.ToString(), MediaTypeNames.Application.Json, Encoding.UTF8);
     }
 
+
+//This function seems a bit long.
     public static string ToTitleCase(string todo)
     {
         var fs = todo.IndexOf(' ', 1);
