@@ -1,0 +1,5 @@
+{
+  "jest.jestCommandLine": "npx jest",
+  "jest.rootPath": "client",
+  "jest.runMode": "on-demand",
+}
