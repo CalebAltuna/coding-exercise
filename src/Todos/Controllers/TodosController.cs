@@ -15,14 +15,14 @@ public class TodosController : ControllerBase
 
         sb.AppendLine("[");
 
-        var lines = System.IO.File.ReadAllLines("Todos.txt");
+        var lines = System.IO.File.ReadAllLines("Todos.txt");// txt to json
 
         for (var i = 0; i < lines.Length; i++)
         {
             var data = lines[i].Split(",");
 
-            sb.Append($"{{ \"i\": { data[0] }, \"text\": \"{ ToTitleCase(data[1]) }\", \"isDone\": { data[2] } }}");
-            
+            sb.Append($"{{ \"i\": { data[0] }, \"text\": \"{ ToTitleCase(data[1]) }\", \"isDone\": { data[2] } }}"); // json formatter, "manual"
+            // data is going to be composed of 3 elements? 
             if (i < lines.Length - 1)
             {
                 sb.AppendLine(",");
