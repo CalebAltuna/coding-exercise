@@ -20,7 +20,7 @@ import { environment } from '@environment';
 export class TodoListComponent {
   todos: Todo[] = [];
 
-  constructor(http: HttpClient) {
+  constructor( http: HttpClient) { //it could be -> "private http: HttpClient". And it would be more secure.
     http.get<any>(`${environment.baseUrl}/todos`).subscribe({
       next: (result) => {
         this.todos = result;

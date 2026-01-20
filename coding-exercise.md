@@ -105,9 +105,14 @@ Example:
 #### Server
 
 **File `src/Todos/Controllers/TodosController.cs`**
+**GetList function**
+- `L18`: **issue**:There is no exception handling if the file is missing or locked.
+- `L24`: **issue**: Data may not be completed always for 3 elements.
 
-[Answer]
-
+**ToTitleCase function**
+- `General`: It seem a bit long. It would be a good practice to use some c# tools, like CurrentCulture.
+- `L51`: **issue**:There are three followed "if" its hard to read.
+- `L53`: **issue**:Substring generates a string. And is not a good practice.
 **File `tests/Todos.Tests/Controllers/TodosControllerTests.cs`**
 
 [Answer]

@@ -16,13 +16,13 @@ public class TodosController : ControllerBase
         sb.AppendLine("[");
 
         var lines = System.IO.File.ReadAllLines("Todos.txt");// txt to json
-
+         // no exception handling if the file is missing or locked, and it will be a good idea.
         for (var i = 0; i < lines.Length; i++)
         {
             var data = lines[i].Split(",");
 
-            sb.Append($"{{ \"i\": { data[0] }, \"text\": \"{ ToTitleCase(data[1]) }\", \"isDone\": { data[2] } }}"); // json formatter, "manual"
-            // data is going to be composed of 3 elements? 
+            sb.Append($"{{ \"i\": {data[0]}, \"text\": \"{ToTitleCase(data[1])}\", \"isDone\": {data[2]} }}"); // json formatter, "manual"
+            // data is going to be composed of 3 elements always? 
             if (i < lines.Length - 1)
             {
                 sb.AppendLine(",");
@@ -39,7 +39,7 @@ public class TodosController : ControllerBase
     }
 
 
-//This function seems a bit long.
+    //this function seems long, it would be a good practice to use some c# tools, like CurrentCulture. 
     public static string ToTitleCase(string todo)
     {
         var fs = todo.IndexOf(' ', 1);
@@ -49,7 +49,7 @@ public class TodosController : ControllerBase
             if (todo.Length > 1)
             {
                 if (fs != -1)
-                {
+                {   //three followed "if" its hard to read
                     return todo[0].ToString() + Char.ToUpper(todo[1]) + todo.Substring(2, fs - 2) + ToTitleCase(todo.Substring(fs));
                 }
                 else
