@@ -113,15 +113,17 @@ Example:
 - `General`: It seem a bit long. It would be a good practice to use some c# tools, like CurrentCulture.
 - `L51`: **issue**:There are three followed "if" its hard to read.
 - `L53`: **issue**:Substring generates a string. And is not a good practice.
+
 **File `tests/Todos.Tests/Controllers/TodosControllerTests.cs`**
 
-[Answer]
+- `General`: Tests are clear, small and focused on a single behavior and the namings follows a consistent and understandable pattern.
 
 #### Client
 
 **File `client/src/app/todo-list/todo-list.component.ts`**
-
-[Answer]
+-`L15`: The checkbox has no action.
+-`L23`: HttpClient could be injected as private in the constructor.
+-`L30:` Errors are only logged to the console, it would  be interestingo to be showed in the real application.
 
 ---
 

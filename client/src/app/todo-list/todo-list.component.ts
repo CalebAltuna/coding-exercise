@@ -13,6 +13,7 @@ import { environment } from '@environment';
 
     <div *ngIf="todos" class="todo-list">
       <div *ngFor="let todo of todos"><input type="checkbox" [checked]="todo.isDone" /> {{ todo.text }}</div>
+      <!-- the checkbox has no action. -->
     </div>
   `,
   styles: ['body { margin: 10px; }'],
